@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- wdth 50..150 haalt alle breedtes van Anybody op, van smal tot breed -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="intro">
+    <h1 class="naam"><span class="naam-woord">Bries</span></h1>
+
+    <div class="regelaar">
+      <!-- De streepjes rond de knop: laten zien hoe ver je kunt draaien -->
+      <svg class="schaal" viewBox="0 0 400 400" aria-hidden="true">
+        <path d="M69.9 330.1 A184 184 0 1 1 330.1 330.1" pathLength="271" />
+      </svg>
+
+      <!-- role="slider" vertelt een schermlezer dat dit een regelaar is.
+           tabindex="0" maakt hem bereikbaar met de Tab-toets. -->
+      <div class="knop" id="draaiknop" role="slider" tabindex="0"
+           aria-label="Temperatuur" aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="0" aria-valuetext="Koel">
+        <span class="streepje"></span>
+      </div>
+
+      <!-- Verborgen voor schermlezers: die horen de stand al via de knop -->
+      <p class="stand" id="stand" aria-hidden="true">Koel</p>
+    </div>
+  </main>
+</body>
+</html>

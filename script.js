@@ -50,10 +50,10 @@ let vorigeHoek = null;
 // Hoek van de vinger ten opzichte van het midden van de knop.
 // Vlak bij het midden is die hoek onbetrouwbaar; dan geven we null terug.
 function hoekVanVinger(event) {
-  const vak = knop.parentElement.getBoundingClientRect();
+  const vak = knop.getBoundingClientRect();
   const x = event.clientX - (vak.left + vak.width / 2);
   const y = event.clientY - (vak.top + vak.height / 2);
-  if (Math.hypot(x, y) < vak.width * 0.06) return null;
+  if (Math.hypot(x, y) < knop.offsetWidth * 0.08) return null;
   return (Math.atan2(y, x) * 180) / Math.PI;
 }
 

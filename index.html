@@ -23,9 +23,20 @@
     </div>
 
     <div class="regelaar">
-      <!-- De streepjes rond de knop: laten zien hoe ver je kunt draaien -->
-      <svg class="schaal" viewBox="0 0 400 400" aria-hidden="true">
-        <path d="M69.9 330.1 A184 184 0 1 1 330.1 330.1" pathLength="271" />
+      <div class="tekening">
+      <!-- De koptelefoon. Wat later in de code staat, ligt bovenop.
+           De draaiknop hieronder is de voorste oorschelp. -->
+      <svg class="koptelefoon" viewBox="0 34 440 506" aria-hidden="true">
+        <!-- beugel: een dikke donkere lijn met een iets dunnere lichte erop -->
+        <path class="beugel-rand" d="M290 230 C290 112 248 58 170 58 C92 58 46 130 46 270" />
+        <path class="beugel" d="M290 230 C290 112 248 58 170 58 C92 58 46 130 46 270" />
+        <path class="hoofdband" d="M112 103 C146 77 200 77 233 109" />
+        <!-- achterste oorschelp met kussen -->
+        <ellipse class="schelp" cx="46" cy="334" rx="36" ry="88" />
+        <ellipse class="kussen" cx="76" cy="336" rx="36" ry="104" />
+        <!-- voorste kussen, met streepjes die laten zien hoe ver je kunt draaien -->
+        <circle class="kussen voor" cx="266" cy="366" r="168" />
+        <path class="schaal" d="M162.8 469.2 A146 146 0 1 1 369.2 469.2" pathLength="271" />
       </svg>
 
       <!-- role="slider" vertelt een schermlezer dat dit een regelaar is.
@@ -34,6 +45,7 @@
            aria-label="Temperatuur" aria-valuemin="0" aria-valuemax="100"
            aria-valuenow="0" aria-valuetext="Koel">
         <span class="streepje"></span>
+      </div>
       </div>
 
       <!-- Verborgen voor schermlezers: die horen de stand al via de knop -->

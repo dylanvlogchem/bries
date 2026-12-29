@@ -115,29 +115,43 @@ footer { font-size: 1rem; }
 
 .regelaar {
   position: relative;
-  width: min(100%, 21rem);
-  aspect-ratio: 1;
+  width: min(100%, 24rem);
 }
+
+.tekening { position: relative; }
+
+.koptelefoon { display: block; width: 100%; height: auto; }
+
+.kussen { fill: var(--tekst); }
+
+/* Rand in de achtergrondkleur: houdt het voorste kussen los van de rest */
+.kussen.voor {
+  stroke: var(--achtergrond);
+  stroke-width: 6;
+  transition: stroke var(--overgang);
+}
+
+.schelp { fill: var(--knop); stroke: var(--tekst); stroke-width: 4; }
+
+.beugel-rand, .beugel, .hoofdband, .schaal { fill: none; }
+.beugel-rand { stroke: var(--tekst); stroke-width: 42; }
+.beugel { stroke: var(--knop); stroke-width: 34; }
+.hoofdband { stroke: var(--tekst); stroke-width: 20; stroke-linecap: round; }
 
 .schaal {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.schaal path {
-  fill: none;
-  stroke: var(--tekst);
-  stroke-width: 14;
+  stroke: var(--knop);
+  stroke-width: 12;
   stroke-dasharray: 1 8;
 }
 
+/* Plek en maat in procenten van de tekening, zodat de knop altijd
+   precies in het voorste kussen valt */
 .knop {
   position: absolute;
-  inset: 12%;
-  border: 3px solid var(--tekst);
+  left: 32.27%;
+  width: 56.36%;
+  top: 41.11%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--knop);
   transform: rotate(var(--hoek));
@@ -154,7 +168,7 @@ footer { font-size: 1rem; }
 
 /* .aangewezen: de knop "Draai zelf" heeft de bezoeker hierheen gebracht */
 .knop:focus-visible, .knop.aangewezen {
-  outline: 4px solid var(--tekst);
+  outline: 4px solid var(--knop);
   outline-offset: 4px;
 }
 
@@ -170,15 +184,13 @@ footer { font-size: 1rem; }
 }
 
 .stand {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  /* onder het midden van de draaiknop */
+  margin-left: 20.9%;
+  margin-top: 0.5rem;
   text-align: center;
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.2;
-  pointer-events: none;
 }
 
 /* Laptop: tekst links, draaiknop rechts */
@@ -200,12 +212,12 @@ footer { font-size: 1rem; }
     align-content: center;
     padding: 3rem 4rem;
   }
-  .regelaar { width: min(100%, 32rem, 80svh); justify-self: end; }
+  .regelaar { width: min(100%, 32rem, 66svh); justify-self: end; }
   .stand { font-size: 1.75rem; }
 }
 
 /* Bezoeker wil minder beweging: geen overgangen en één vaste letterbreedte */
 @media (prefers-reduced-motion: reduce) {
-  body, .knop, .naam-woord { transition: none; }
+  body, .knop, .naam-woord, .kussen.voor { transition: none; }
   .naam-woord { font-stretch: 100%; }
 }

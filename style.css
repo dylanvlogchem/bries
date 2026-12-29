@@ -281,7 +281,11 @@ legend, #aantal-kop { font-weight: 600; padding: 0; }
 .aantal button[aria-disabled="true"] { background: none; opacity: 0.45; cursor: default; }
 .aantal output { min-width: 3.5rem; text-align: center; font-weight: 600; font-size: 1.375rem; }
 
-.keuzes .actie { margin-top: 2rem; }
+.prijs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; margin-top: 1.75rem; }
+.prijs output { font-family: "Anybody", sans-serif; font-weight: 800; font-size: 2.25rem; line-height: 1.2; }
+.prijs span { font-size: 1rem; }
+
+.keuzes .actie { margin-top: 1.25rem; }
 .uitleg { margin-top: 0.875rem; font-size: 1rem; }
 
 /* Laptop: tekst links, draaiknop rechts */

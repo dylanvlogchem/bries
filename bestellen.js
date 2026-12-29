@@ -11,6 +11,7 @@ try {
 // --- Aantal kiezen, van 1 tot en met 5 ---
 
 const MAX_AANTAL = 5;
+const PRIJS_PER_PAAR = 49; // verzonnen bedrag in hele euro's
 const aantalTekst = document.getElementById("aantal");
 const minder = document.getElementById("minder");
 const meer = document.getElementById("meer");
@@ -19,6 +20,7 @@ let aantal = 1;
 function zetAantal(nieuw) {
   aantal = Math.min(MAX_AANTAL, Math.max(1, nieuw));
   aantalTekst.textContent = aantal;
+  document.getElementById("prijs").textContent = `€ ${aantal * PRIJS_PER_PAAR}`;
   // aria-disabled in plaats van disabled: zo raakt het toetsenbord de focus niet kwijt
   minder.setAttribute("aria-disabled", aantal === 1);
   meer.setAttribute("aria-disabled", aantal === MAX_AANTAL);

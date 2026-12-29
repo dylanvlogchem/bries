@@ -293,6 +293,8 @@ legend, #aantal-kop { font-weight: 600; padding: 0; }
   body { font-size: 1.25rem; }
   h2 { font-size: 2.75rem; line-height: 1.1; }
   h3 { font-size: 1.75rem; }
+  /* iets kleiner op smalle laptops, zodat elke zin op één regel past */
+  .intro-tekst h2 { font-size: min(3.7vw, 2.75rem); }
   .deel { padding: 5rem 4rem; }
   .deel h2 { margin-bottom: 2rem; }
   .redenen { gap: 2.5rem; }

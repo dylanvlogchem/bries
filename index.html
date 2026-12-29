@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bries</title>
+  <title>Bries: kies de temperatuur van je koptelefoon</title>
+  <meta name="description" content="Bries is een slim kussen voor je koptelefoon. Een fictief product, gemaakt als oefenproject.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- wdth 50..150 haalt alle breedtes van Anybody op, van smal tot breed -->
@@ -12,8 +13,14 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="intro">
-    <h1 class="naam"><span class="naam-woord">Bries</span></h1>
+  <main>
+  <section class="intro">
+    <div class="intro-tekst">
+      <h1 class="naam"><span class="naam-woord">Bries</span></h1>
+      <h2><span>Hou je muziek op.</span> <span>Kies je temperatuur.</span></h2>
+      <p>Bries is een slim kussen voor je koptelefoon. Draai aan de knop en je oren blijven fris, hoelang je ook luistert.</p>
+      <a class="actie" id="draai-zelf" href="#draaiknop">Draai zelf</a>
+    </div>
 
     <div class="regelaar">
       <!-- De streepjes rond de knop: laten zien hoe ver je kunt draaien -->
@@ -32,6 +39,50 @@
       <!-- Verborgen voor schermlezers: die horen de stand al via de knop -->
       <p class="stand" id="stand" aria-hidden="true">Koel</p>
     </div>
+  </section>
+
+  <section class="deel">
+    <h2>Waarom kopen</h2>
+    <ul class="redenen">
+      <li>
+        <h3>Eén knop.</h3>
+        <p>Draai naar links voor koeler, naar rechts voor warmer.</p>
+      </li>
+      <li>
+        <h3>Fris bij lange sessies.</h3>
+        <p>Bries voert warmte af terwijl jij doorluistert.</p>
+      </li>
+      <li>
+        <h3>Warm in de winter.</h3>
+        <p>Voor koude ochtenden op de fiets of het perron.</p>
+      </li>
+      <li>
+        <h3>Houd je eigen koptelefoon.</h3>
+        <p>Je vervangt alleen de kussens.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="deel">
+    <h2>Is dat veilig en stil?</h2>
+    <p>Bries is ontworpen met een begrensde temperatuur, zodat het nooit te heet of te koud wordt. En met een stille stand voor rustige muziek.</p>
+  </section>
+
+  <section class="deel">
+    <h2>De maker</h2>
+    <p>Ik ben Dylan. Ik zit uren per dag met een koptelefoon op en was het zat om hem af te zetten vanwege warme oren. Dus bedacht ik Bries.</p>
+  </section>
+
+  <section class="deel">
+    <h2>Klaar voor frisse oren?</h2>
+    <button class="actie" id="ik-wil-bries" type="button">Ik wil Bries</button>
+    <!-- role="status": een schermlezer leest de melding voor zodra hij verschijnt -->
+    <p class="melding" id="melding" role="status"></p>
+  </section>
   </main>
+
+  <footer>
+    <p>Bries is een fictief product, gemaakt als oefenproject.</p>
+  </footer>
 </body>
 </html>

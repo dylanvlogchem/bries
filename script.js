@@ -104,4 +104,24 @@ knop.addEventListener("keydown", (event) => {
   zetTemperatuur(acties[event.key]);
 });
 
+// --- De twee gewone knoppen ---
+
+// "Draai zelf": breng de draaiknop in beeld en zet de focus erop,
+// zodat de pijltjestoetsen meteen werken.
+document.getElementById("draai-zelf").addEventListener("click", (event) => {
+  event.preventDefault();
+  knop.parentElement.scrollIntoView({ block: "center" });
+  knop.focus({ preventScroll: true });
+  knop.classList.add("aangewezen"); // toont de rand, ook na een muisklik
+});
+
+for (const moment of ["blur", "pointerdown"]) {
+  knop.addEventListener(moment, () => knop.classList.remove("aangewezen"));
+}
+
+document.getElementById("ik-wil-bries").addEventListener("click", () => {
+  document.getElementById("melding").textContent =
+    "Leuk dat je Bries wilt! Het product bestaat niet echt, dit is een oefenproject.";
+});
+
 zetTemperatuur(0);

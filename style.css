@@ -18,18 +18,80 @@ body {
   background: var(--achtergrond);
   color: var(--tekst);
   font-family: "Instrument Sans", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
   transition: background-color var(--overgang);
 }
 
-.intro {
-  min-height: 100vh;
-  min-height: 100svh;
+/* Eerst de telefoon. De laptop krijgt onderaan een paar aanpassingen. */
+
+h2, h3 {
+  font-family: "Anybody", sans-serif;
+  font-weight: 800;
+  font-stretch: 100%;
+  text-wrap: balance;
+}
+
+h2 { font-size: 1.875rem; line-height: 1.15; }
+h3 { font-size: 1.375rem; line-height: 1.2; }
+
+p { max-width: 34rem; text-wrap: pretty; }
+
+.intro, .deel, footer {
   max-width: 82rem;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.deel h2 { margin-bottom: 1.25rem; }
+
+.redenen {
+  list-style: none;
+  padding: 0;
   display: grid;
-  gap: 2.5rem;
-  align-content: center;
+  gap: 1.75rem;
+}
+
+.redenen p { margin-top: 0.25rem; }
+
+/* Eén stijl voor beide knoppen */
+.actie {
+  display: inline-block;
+  padding: 0.875rem 1.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--tekst);
+  color: var(--knop);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actie:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.actie:focus-visible {
+  outline: 4px solid var(--tekst);
+  outline-offset: 4px;
+}
+
+.melding { font-weight: 600; }
+.melding:not(:empty) { margin-top: 1.25rem; }
+
+footer { font-size: 1rem; }
+
+.intro-tekst h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.375rem, 6.9vw, 2.75rem); /* groeit mee met het scherm */
+}
+.intro-tekst h2 span { display: block; } /* elke zin op een eigen regel */
+.intro-tekst p { margin-top: 1rem; }
+.intro-tekst .actie { margin-top: 1.5rem; }
+
+.intro {
+  display: grid;
+  gap: 3rem;
   /* minmax(0, …): de kolom groeit nooit mee met het woord */
   grid-template-columns: minmax(0, 1fr);
 }
@@ -90,7 +152,8 @@ body {
 
 .knop.sleept { cursor: grabbing; transition: none; }
 
-.knop:focus-visible {
+/* .aangewezen: de knop "Draai zelf" heeft de bezoeker hierheen gebracht */
+.knop:focus-visible, .knop.aangewezen {
   outline: 4px solid var(--tekst);
   outline-offset: 4px;
 }
@@ -118,11 +181,23 @@ body {
   pointer-events: none;
 }
 
+/* Laptop: tekst links, draaiknop rechts */
 @media (min-width: 56rem) {
+  body { font-size: 1.25rem; }
+  h2 { font-size: 2.75rem; line-height: 1.1; }
+  h3 { font-size: 1.75rem; }
+  .deel { padding: 5rem 4rem; }
+  .deel h2 { margin-bottom: 2rem; }
+  .redenen { gap: 2.5rem; }
+  footer { padding: 3rem 4rem; }
+
   .intro {
+    min-height: 100vh;
+    min-height: 100svh;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 3rem;
     align-items: center;
+    align-content: center;
     padding: 3rem 4rem;
   }
   .regelaar { width: min(100%, 32rem, 80svh); justify-self: end; }

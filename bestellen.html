@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bries bestellen</title>
+  <meta name="description" content="Bries is een slim kussen voor je koptelefoon. Een fictief product, gemaakt als oefenproject.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- wdth 50..150 haalt alle breedtes van Anybody op, van smal tot breed -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="bestellen.js" defer></script>
+</head>
+<body>
+  <header class="kop">
+    <a class="naam-klein" href="index.html" aria-label="Bries, terug naar de voorpagina">Bries</a>
+  </header>
+
+  <main class="bestel">
+    <img class="product" src="afbeeldingen/bries-product.webp" width="1400" height="1540"
+         alt="Witte koptelefoon met donkerblauwe stoffen Bries-kussens en op de oorschelp een witte draaiknop met een rood streepje">
+
+    <div class="keuzes">
+      <h1>Kies jouw Bries</h1>
+      <p>Je krijgt de kussens met de draaiknop. Je eigen koptelefoon houd je gewoon.</p>
+
+      <fieldset>
+        <legend>Hoe zit je koptelefoon?</legend>
+        <div class="opties">
+          <label><input type="radio" name="pasvorm" checked> Om je oren</label>
+          <label><input type="radio" name="pasvorm"> Op je oren</label>
+        </div>
+      </fieldset>
+
+      <div class="aantal" role="group" aria-labelledby="aantal-kop">
+        <p id="aantal-kop">Aantal paar</p>
+        <button type="button" id="minder" aria-label="Eén paar minder">−</button>
+        <output id="aantal">1</output>
+        <button type="button" id="meer" aria-label="Eén paar meer">+</button>
+      </div>
+
+      <button class="actie" id="bestel" type="button">Bestel Bries</button>
+      <p class="uitleg">Dit is een voorbeeldpagina. Je bestelt en betaalt niets.</p>
+      <!-- role="status": een schermlezer leest de melding voor zodra hij verschijnt -->
+      <p class="melding" id="melding" role="status"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Bries is een fictief product, gemaakt als oefenproject.</p>
+  </footer>
+</body>
+</html>

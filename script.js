@@ -40,6 +40,15 @@ function zetTemperatuur(nieuw) {
   standTekst.textContent = stand;
   knop.setAttribute("aria-valuenow", Math.round(temperatuur));
   knop.setAttribute("aria-valuetext", stand);
+
+  // Onthoud de kleur en letterbreedte in dit tabblad, zodat de
+  // bestelpagina dezelfde temperatuur heeft. Er gaat niets naar buiten.
+  try {
+    sessionStorage.setItem("achtergrond", bepaalKleur(temperatuur));
+    sessionStorage.setItem("breedte", `${50 + temperatuur}%`);
+  } catch {
+    // Opslag kan geblokkeerd zijn; dan is de bestelpagina gewoon koel.
+  }
 }
 
 // --- Muis en touch: "pointer events" werken voor allebei ---
@@ -104,9 +113,9 @@ knop.addEventListener("keydown", (event) => {
   zetTemperatuur(acties[event.key]);
 });
 
-// --- De twee gewone knoppen ---
+// --- De knop "Draai zelf" ---
 
-// "Draai zelf": breng de draaiknop in beeld en zet de focus erop,
+// Breng de draaiknop in beeld en zet de focus erop,
 // zodat de pijltjestoetsen meteen werken.
 document.getElementById("draai-zelf").addEventListener("click", (event) => {
   event.preventDefault();
@@ -118,10 +127,5 @@ document.getElementById("draai-zelf").addEventListener("click", (event) => {
 for (const moment of ["blur", "pointerdown"]) {
   knop.addEventListener(moment, () => knop.classList.remove("aangewezen"));
 }
-
-document.getElementById("ik-wil-bries").addEventListener("click", () => {
-  document.getElementById("melding").textContent =
-    "Leuk dat je Bries wilt! Het product bestaat niet echt, dit is een oefenproject.";
-});
 
 zetTemperatuur(0);
